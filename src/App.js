@@ -20,8 +20,8 @@ function App() {
   async function getRandomQuote() {
     const apiService = process.env.REACT_APP_SERVICE_API
     const apiVersion = process.env.REACT_APP_VERSION_API;  
-    const apiUrl = 'http://'+apiService+'/api/' + apiVersion + '/quotes'
-    console.log('target url = http://'+apiService+'/api/' + apiVersion + '/quotes' );
+    const apiUrl = 'http://'+apiService+'/api/v1/quotes'
+    console.log('target url = http://'+apiService+'/api/v1/quotes' );
     let resp = await axios.get(apiUrl);
     // let resp = await axios.get(`http://localhost:8080/search`);
     console.log(resp.data);
