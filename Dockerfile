@@ -2,7 +2,8 @@ FROM registry.redhat.io/ubi9/nodejs-22:1 AS builder
 USER root
 COPY . .
 ARG QUOTES_API_VERSION
-ENV REACT_APP_SERVICE_API=quotes-api
+ARG QUOTES_API_ROUTE
+ENV REACT_APP_SERVICE_API=$QUOTES_API_ROUTE
 ENV REACT_APP_VERSION_API=$QUOTES_API_VERSION
 RUN npm install && npm run build
 FROM registry.redhat.io/ubi8/nginx-118:1
