@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/nodejs-22:1 AS builder
+FROM registry.access.redhat.com/ubi8/nodejs-18:1 AS builder
 USER root
 COPY . .
 ARG QUOTES_API_VERSION
